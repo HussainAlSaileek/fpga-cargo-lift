@@ -42,7 +42,7 @@ This 40-second silent recording shows our controller running on the physical FPG
 | Contributor | Responsibilities |
 | --- | --- |
 | **[Hussain AlSaileek](https://github.com/HussainAlSaileek)** | Designed the finite state machine, implemented [operation.v](ise/operation.v), integrated the modules in [CargoLift.v](ise/CargoLift.v) and adapted the [FPGA pin constraints](ise/NexysA7-100T_Master.ucf). |
-| **Mahdi Al Brahim** | Implemented the [request handler](ise/request.v), [timer](ise/timer.v) and [emergency blink module](ise/blink.v). Wrote the [original testbenches](sim/original/) and conducted the simulations. |
+| **[Mahdi Al Brahim](https://github.com/mahdicoe2006)** | Implemented the [request handler](ise/request.v), [timer](ise/timer.v) and [emergency blink module](ise/blink.v). Wrote the [original testbenches](sim/original/) and conducted the simulations. |
 
 We shared project planning, system testing and report writing.
 

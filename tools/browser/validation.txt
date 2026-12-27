@@ -1,0 +1,8 @@
+Local verification of the embedded simulation against Verilator 5.054
+WASM SHA-256 a4e7ae7e0f4fdc07dc9261ed34a08f261b04a9fb3baa8b5b77e7aa47c636b270
+Chromium 133.0.6943.0
+PASS 546 checkpoints x 21 signals, 55 explicit expectations
+10803149 clocks, 3688 ms in WASM including snapshots (local measurement only)
+PASS 18 guided stops, reverse steps, FSM, module map, 21-signal panel and source viewer
+PASS engineering and story layouts, sketch and 3 static captures, story-to-experiment navigation
+PASS browser controls, four-edge input, scanned UP 2, pause, hold through idle, release, desktop and mobile layout

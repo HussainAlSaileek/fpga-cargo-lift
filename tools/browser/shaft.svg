@@ -1,0 +1,80 @@
+<svg
+            viewBox="0 0 420 460"
+            role="img"
+            aria-label="Three-level lift shaft with sliding doors, status display and emergency LEDs"
+          >
+            <defs>
+              <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M16 0H0V16" stroke="#234148" fill="none" />
+              </pattern>
+              <pattern
+                id="slats"
+                width="11"
+                height="8"
+                patternTransform="rotate(-35)"
+                patternUnits="userSpaceOnUse"
+              >
+                <rect width="6" height="8" fill="#112c32" />
+              </pattern>
+              <clipPath id="bay"><rect x="145" y="15" width="130" height="68" /></clipPath>
+              <g id="deck">
+                <path d="M28 0H392" stroke="#618188" stroke-dasharray="3 6" />
+                <path d="M28 0h74m216 0h74" stroke="#8aa7ab" stroke-width="4" />
+                <path d="M42 18L64 0M350 0l22 18" stroke="#618188" stroke-width="3" />
+              </g>
+            </defs>
+            <rect x="10" y="74" width="400" height="372" rx="10" fill="url(#grid)" />
+            <rect x="108" y="79" width="204" height="363" fill="#0c2126" stroke="#335860" />
+            <path d="M122 80v362m176 0V80" stroke="#55737a" stroke-width="5" />
+            <path d="M129 82v358m162 0V82" stroke="#2c4c52" stroke-width="2" />
+            <g fill="#acc4c4" font-size="23" font-weight="bold">
+              <text x="43" y="157">03</text>
+              <text x="43" y="275">02</text>
+              <text x="43" y="393">01</text>
+            </g>
+            <use href="#deck" y="186" />
+            <use href="#deck" y="304" />
+            <use href="#deck" y="422" />
+            <g fill="#527178">
+              <circle id="f3" cx="362" cy="149" r="6" />
+              <circle id="f2" cx="362" cy="267" r="6" />
+              <circle id="f1" cx="362" cy="385" r="6" />
+            </g>
+            <path id="rope" stroke="#abc0bd" stroke-width="2" d="M186 81V330M234 81V330" />
+            <path stroke="#4a6d72" stroke-width="3" d="M115 93H128M292 93H305M115 428H128M292 428H305"/>
+            <g id="car" transform="translate(0 330)">
+              <rect x="149" y="-5" width="24" height="9" rx="2" fill="#7da49e"/>
+              <rect x="247" y="-5" width="24" height="9" rx="2" fill="#7da49e"/>
+              <rect x="133" width="154" height="92" rx="5" fill="#cbf073" />
+              <rect x="145" y="15" width="130" height="68" fill="#193d41" />
+              <path d="M183 40h54v41h-54z" fill="#f3b862" />
+              <path d="M183 40l54 41m0-41l-54 41" stroke="#96622b" stroke-width="4" />
+              <g clip-path="url(#bay)">
+                <g id="leftDoor">
+                  <path d="M145 15h65v68h-65z" fill="#7b9a98" />
+                  <path
+                    d="M154 18v62m10 0V18m10 0v62m10 0V18m10 0v62"
+                    stroke="#6a8987"
+                    stroke-width="3"
+                  />
+                </g>
+                <g id="rightDoor">
+                  <path d="M210 15h65v68h-65z" fill="#98b6b1" />
+                  <path
+                    d="M226 18v62m10 0V18m10 0v62m10 0V18m10 0v62"
+                    stroke="#85a49f"
+                    stroke-width="3"
+                  />
+                </g>
+              </g>
+              <rect x="145" y="84" width="130" height="7" fill="url(#slats)" />
+              <path d="M198 8h24" stroke="#375055" stroke-width="4" />
+            </g>
+            <rect x="24" y="10" width="278" height="51" rx="6" fill="#08191d" stroke="#34545b" />
+            <g id="digits" transform="translate(42 18)"></g>
+            <g id="leds" fill="#5d4745">
+              <circle cx="340" cy="28" r="8" />
+              <circle cx="375" cy="28" r="8" />
+            </g>
+            <text x="357" y="54" fill="#b7cbcc" text-anchor="middle" font-size="11">LD16/17</text>
+          </svg>

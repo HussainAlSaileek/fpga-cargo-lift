@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102e35"><title>Three-floor cargo lift · Hussain AlSaileek &amp; Mahdi Al Brahim</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#simulator" aria-label="Cargo lift simulator"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#112e34"/><path d="M9 17l6-6 6 6m-6-6v18m4-6 6 6 6-6m-6 6V11" stroke="#cafa7e" stroke-width="2.5" fill="none"/></svg>COE 203 <span>/</span> KFUPM</a>
+<nav aria-label="Sections"><a href="#simulator">Simulator</a><a href="#engineering">Engineering</a><a href="#story">Project story</a></nav>
+<button data-open="top" class="source"><b>&lt;/&gt;</b> Source files</button>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div><h1>Three-floor cargo lift</h1><div class="credit">Hussain AlSaileek <span>&amp;</span> Mahdi Al Brahim</div></div>
+<div class="spec"><span class="lamp"></span><span id="engine">Loading RTL</span><small>Verilog &nbsp; / &nbsp; Nexys A7-100T &nbsp; / &nbsp; ISE 14.7</small></div>
+</div>
+<p id="error" role="alert" hidden></p><noscript>This project needs JavaScript and WebAssembly enabled in a browser.</noscript>
+<div id="bench">
+<section class="rack" aria-label="Interactive cargo lift">
+<div class="rig">
+@@LIFT@@
+<div class="panel">
+<div class="row"><span class="label">Controller</span><span id="mode">Enabled</span></div>
+<div class="row readout"><strong id="phase" aria-live="polite">Idle</strong><span id="time">—</span></div>
+<div class="track"><div id="progress"></div></div>
+<p id="detail"></p>
+<span id="floorlabel" class="label">Request floor</span>
+<div class="floorBtns"><button data-floor="1">1</button><button data-floor="2">2</button><button data-floor="3">3</button></div>
+<div class="controls"><button id="en" aria-pressed="true">Enable</button><button id="er" aria-pressed="false">Emergency</button><button id="reset">Reset</button></div>
+<div class="speed row"><span class="label">Clock</span><div><button data-speed="1" aria-pressed="true">1×</button><button data-speed="4" aria-pressed="false">4×</button><button id="manual" aria-pressed="false">Manual</button></div></div>
+<div id="stepControls" hidden><div class="controls"><button id="tick">+1 edge</button><button id="second">+1 second</button></div><small>Tap a floor to hold its input. Tap it again to release.</small></div>
+</div>
+</div>
+<section class="diagram" id="fsm">
+<div class="row"><h2>State machine</h2><button class="link" data-fig="sketch">Original sketch ↗︎</button></div>
+<svg viewBox="0 0 380 305" class="drawing" id="stateGraph" aria-label="Five controller states. Choose a state to inspect the Verilog.">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#86a29e"/></marker>
+<marker id="hit" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#007662"/></marker>
+</defs>
+<g class="flows">
+<path id="e01" d="M115 56H251"/>
+<path id="e11" d="M280 32C255 -8 350 -7 320 32"/>
+<path id="e12" d="M300 80V149"/>
+<path id="e02" d="M104 80L252 160"/>
+<path id="e23" d="M279 199L219 246"/>
+<path id="e34" d="M161 246L93 199"/>
+<path id="e40" d="M69 149V80"/>
+</g>
+<g class="note">
+<text x="183" y="46">Other floor</text>
+<text x="220" y="17">More floors</text>
+<text x="339" y="120">Arrived</text>
+<text x="193" y="116" transform="rotate(28 193 116)">Same floor</text>
+<text x="287" y="233">3 s</text>
+<text x="87" y="233">4 s</text>
+<text x="42" y="119">3 s</text>
+</g><g id="states"></g></svg>
+<div class="caption"><div id="fsmNote"></div><button class="link" id="fsmCode">See active state code ↗︎</button></div>
+</section>
+<section id="architecture" class="diagram" hidden>
+<div class="row"><h2>Module connections</h2><button class="link" data-open="top">Wiring ↗︎</button></div>
+<svg viewBox="0 0 410 345" class="drawing" id="architectureMap" aria-label="CargoLift top module with five clickable child modules">
+<defs>
+<marker id="activeWire" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#007662"/></marker>
+<marker id="wire" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#648580"/></marker>
+</defs>
+<rect x="4" y="4" width="402" height="337" rx="13" fill="#f5f9f7" stroke="#9fb9b4" stroke-dasharray="5 3"/>
+<text x="20" y="27" class="filename">CargoLift.v</text>
+<g class="flows"><path id="r_in" d="M94 90V147"/><path id="r_back" d="M158 147V90"/>
+<path id="startwire" d="M177 158H273"/><path id="donewire" d="M273 191H177"/>
+<path id="displaywire" d="M99 200V269"/><path id="blinkwire" d="M331 36V52"/>
+<path id="ledwire" d="M276 72H212"/><path d="M177 293H258"/></g>
+<g class="note"><text x="55" y="122">request</text><text x="186" y="122">state</text><text x="225" y="149">command</text><text x="225" y="182">done</text>
+<text x="158" y="240">floor, status</text><text x="327" y="27">Emergency</text><text x="225" y="61">LEDs</text><text x="322" y="297">Display pins</text></g>
+<g id="mods"></g></svg>
+<div class="caption" id="archCaption">Select a module to inspect its ports, author and source.</div>
+</section>
+</section>
+<div id="guide" hidden>
+<div class="row"><span id="guideStep" class="label"></span><button class="link" id="leave">Exit experiment ×</button></div>
+<h3 id="guideTitle"></h3><p id="guideText"></p><div id="observed"></div><div class="row"><button class="link" id="reason">View Verilog ↗︎</button><div><button id="back">Back</button> <button class="primary" id="forward">Next step →</button></div></div>
+</div>
+<section id="simview">
+<div class="strip" id="overview"></div>
+<div class="row under"><span>Choose a state or signal to see the original Verilog.</span><a href="#engineering">Inspect all signals →</a></div>
+</section>
+<section id="engineeringView" hidden>
+<div id="moduleInfo" class="paper"></div>
+<div class="row inspectorHead"><div><h2>Signal inspector</h2><p>Choose a signal to trace it to the submitted code. Manual mode lets you catch single-cycle pulses.</p></div><button id="freeze">Switch to manual</button></div>
+<div class="inspect"><div id="signals"></div><aside id="selectedSignal"></aside></div>
+<div class="row under"><span id="counts"></span><button class="link" data-fig="sketch">Handwritten state diagram ↗︎</button></div>
+</section>
+<section id="experiments">
+<h2>Try a design problem</h2><p>Each experiment starts from reset and pauses at key clock edges. Use the steps to see what the modules do.</p>
+<div id="problems" class="problems"></div>
+</section>
+</div>
+<section id="story" hidden>
+<div class="lede"><div><div class="label">COE 203 &nbsp;/&nbsp; December 2026</div><h2>How do you pause a lift halfway between floors?</h2></div>
+<p>The board has no motor or door sensors. We used push buttons for requests and the display and LEDs to show travel, doors and emergency stops. Our biggest coordination problem was keeping the controller and timer in sync when an operation stopped and resumed.</p></div>
+<section class="people">
+<div><span class="label">Member 1 · Controller and integration</span><h3>Hussain AlSaileek</h3><p>Drew the state diagram, implemented the five-state controller, wired the modules together and adapted the master pin constraints.</p><div class="filelist"><button data-open="op">operation.v</button><button data-open="top">CargoLift.v</button><button data-open="pins">Master UCF</button></div></div>
+<div><span class="label">Member 2 · Inputs, timing and tests</span><h3>Mahdi Al Brahim</h3><p>Built the request handler, timer and emergency blink module. Wrote the original testbenches and captured the simulation results.</p><div class="filelist"><button data-open="request">request.v</button><button data-open="timer">timer.v</button><button data-open="blink">blink.v</button></div></div>
+</section>
+<p class="workflow">We planned the work and wrote the report together. We developed our modules in the OneDrive folders <code>Member1</code> and <code>member2</code>, then combined them in <code>Main</code>. The lab supplied the <button class="link" data-open="display">display driver</button>.</p>
+<div class="case">
+<button class="photo" data-fig="sketch"><img src="@@sketch@@" alt="Hussain’s handwritten state diagram and encoding table"><span>Original state diagram · Enlarge ↗︎</span></button>
+<div><span class="label">From requirements to registers</span><h2>Five states, six display messages</h2><p>We started with one activity per state. Up and down share Moving because the destination determines the direction. Opening and Open share the same display message, but they have different durations and different next states.</p>
+<div id="encodings"></div>
+<p>An emergency changes the status to <code>Er</code>. The controller retains the current state, floor and destination while the timer keeps its count. Reset has priority over both emergency and enable.</p>
+<button class="link" data-demo="2">Try the emergency stop →</button>
+</div></div>
+<h2>What changed during testing</h2>
+<div class="people"><div><h3>A button held through closing</h3><p>A held button could cause an unwanted trip as the doors closed. Mahdi compared the synchronized input with its previous sample. A held input produces no second rising edge. A fresh press very late in Closing can still reach the handler after the controller returns to Idle.</p><button data-demo="0" class="link">Test a held request →</button></div>
+<div><h3>A timer command that disappeared</h3><p>The controller pulses <code>timer_start</code> for one clock. The timer needs that decision for several seconds. Mahdi added <code>active</code> and <code>saved_4seconds</code> to remember the start and the selected interval.</p><button data-demo="1" class="link">Trace the command →</button></div></div>
+<h2>Original ISE simulations</h2>
+<p>The team captured these figures for the lab report. Select an image to enlarge it. The controller testbench drives <code>interval_done</code> directly, so these traces show transition order at testbench speed.</p>
+<div id="captures"></div>
+<section class="people"><div><h3>On the Nexys A7-100T</h3><p>We tested the combined design on the board, including reset, emergency and enable priority. The left, center and right buttons requested floors. The upper button reset the controller. Switches SW0 and SW1 controlled enable and emergency.</p><button class="link" data-open="pins">Inspect our pin assignments ↗︎</button></div>
+<div><h3>Limits and next steps</h3><p>The lift handles one request at a time. A queue could retain presses during travel, and an explicit recovery branch could handle unused state encodings. Before programming a different board, check the part, speed grade and I/O standards against the hardware.</p><a href="#engineering">Explore the wiring →</a></div></section>
+<section class="paper"><h3>Project credits</h3><p>Hussain used ChatGPT for design discussion, implementation suggestions and Verilog review during COE 203. After submission, ChatGPT generated this browser interface, the compilation adapter and additional checks. The handwritten diagram, ISE captures and original testbenches are from the course project.</p></section>
+</section>
+<details id="about"><summary>How the browser simulation works</summary>
+<p>Yosys CXXRTL compiles the six Verilog files into a C++ simulation. The browser runs that model as WebAssembly. JavaScript supplies clock and input changes, reads the internal signals and visualizes the lift. The doors and height illustrate elapsed time. The numeric display comes from the scanned <code>an</code> and <code>seg</code> outputs.</p>
+<p>The simulated clock targets 200,000 cycles per second at 1×. Temporary copies of the timer and blink modules use thresholds scaled by 500 from the 100 MHz board. The display divider stays unchanged, so the digits take 0.1 simulated seconds to refresh and may lag during manual steps. Code excerpts show the original board constants.</p>
+<p>Each step advances every connected module. Simulation pauses while the project story is open or the tab is in the background and can lag on slower devices. This two-state model omits physical delays, contact bounce and unknown register states. The browser executes a fixed build. Changes to Verilog require recompilation.</p>
+</details>
+<footer class="row"><span>FPGA design · Hussain AlSaileek &amp; Mahdi Al Brahim</span><span>Browser interface and verification tools generated by ChatGPT</span></footer>
+</main>
+<dialog id="viewer" aria-labelledby="dialogTitle"><div class="row dialogHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialogBody"></div></dialog>
+<script>
+const rtlBytes="@@WASM@@";
+const files=@@FILES@@;
+const images=@@IMAGES@@;
+@@SCRIPT@@
+</script>
+<!-- CXXRTL runtime
+@@NOTICE@@
+-->
+</body></html>

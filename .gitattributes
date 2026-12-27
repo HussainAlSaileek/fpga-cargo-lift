@@ -1,0 +1,8 @@
+# Exclude the generated interactive website
+docs/** linguist-generated
+
+# Exclude supplementary browser simulation tools
+tools/browser/** -linguist-detectable
+
+# Explicitly identify the original Verilog source files
+*.v linguist-language=Verilog

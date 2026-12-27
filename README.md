@@ -8,27 +8,34 @@ A three-floor cargo lift controller designed, implemented and tested on the Nexy
 
 The system handles floor requests, movement, timed door operations and emergency interruptions. One of our main design challenges was coordinating the controller and timer so that the lift could resume an interrupted operation without losing its destination or elapsed time.
 
-**[Launch Interactive Demo ↗](https://hussainalsaileek.github.io/fpga-cargo-lift/)** · [Verilog Source](ise/) · [State Diagram](assets/state-sketch.jpeg) · [Simulation Results](#simulation-results)
+**[Launch interactive demo](https://hussainalsaileek.github.io/fpga-cargo-lift/)** · **[Watch the FPGA video · 40 s](https://hussainalsaileek.github.io/fpga-cargo-lift/#hardware)** · [Verilog Source](ise/) · [State Diagram](assets/state-sketch.jpeg) · [Simulation Results](#simulation-results)
 
 [![Interactive cargo lift simulation](assets/controller.png)](https://hussainalsaileek.github.io/fpga-cargo-lift/)
 
-## Interactive Demo by ChatGPT to Demonestrate Our Project
+## Interactive Demo
 
-Explore a browser-based simulation compiled from the project's original Verilog modules using Yosys CXXRTL and WebAssembly.
+ChatGPT built the browser interface and simulation tools after our course submission. The simulator runs a WebAssembly model compiled from our Verilog using Yosys CXXRTL. It works in a browser without an FPGA or a software installation.
 
-- **Simulator** — Operate the lift, interrupt its movement and observe the active FSM state.
-- **Engineering** — Explore module connections, inspect 21 live signals and trace them to their original Verilog expressions.
-- **Project Story** — Explore our design process, engineering challenges, handwritten state diagram and original simulation results.
+**Try an emergency stop.** Request floor 3, then press **Emergency** about two seconds into the trip. The display changes to `Er`. The state machine stays in Moving and the timer holds its count. Clear Emergency and watch the lift reach floor 2 about two seconds later.
 
-The demo also includes three guided experiments covering button edge detection, timer command retention and emergency handling.
+- [Simulator](https://hussainalsaileek.github.io/fpga-cargo-lift/) — Operate the lift or step through three guided experiments on button presses, timer commands and emergency stops.
+- [Engineering](https://hussainalsaileek.github.io/fpga-cargo-lift/#engineering) — Inspect module connections, follow 21 live signals and open the corresponding Verilog lines.
+- [Project Story](https://hussainalsaileek.github.io/fpga-cargo-lift/#story) — See our handwritten state diagram, FPGA recording and original ISE waveforms.
 
-**Try it yourself:** Request floor 3 and activate Emergency halfway to floor 2. Observe how the controller remains in the Moving state while the timer freezes. Clear Emergency and observe the remaining travel time.
+The browser build scales the timer and LED counters in temporary copies of the Verilog files. The [build and verification notes](tools/browser/README.md) explain the timing and simulation limits.
 
-No FPGA or software installation is required.
+## Hardware Demonstration
 
-The simulation uses scaled timing counters in temporary copies of the Verilog files. The original FPGA source files remain unchanged.
+**[Watch the Nexys A7-100T demonstration](https://hussainalsaileek.github.io/fpga-cargo-lift/#hardware)** · [MP4 file](docs/cargo-lift-fpga.mp4)
 
-[Launch Demo](https://hussainalsaileek.github.io/fpga-cargo-lift/) · [Simulation Architecture and Verification](tools/browser/README.md)
+This 40-second silent recording shows our controller running on the physical FPGA. The left two digits show the operating status. The rightmost digit shows the current floor.
+
+| Time | What to watch |
+| --- | --- |
+| 0:00 | The lift starts at floor 1, moves up and opens the doors at floor 2. |
+| 0:13 | During closing, the emergency switch changes the display from `CL` to `Er`. Both red LEDs blink. |
+| 0:20 | A new request sends the lift up to floor 3. The display changes from `UP` to `OP` on arrival. |
+| 0:31 | The doors close and the controller returns to idle. Reset brings the display back to floor 1. |
 
 ## Contributors
 
@@ -210,11 +217,11 @@ The system uses the FPGA board's inputs, LEDs and seven-segment display to repre
 
 [ISE Project](ise/Main.xise) · [Pin Constraints](ise/NexysA7-100T_Master.ucf)
 
-> **Hardware compatibility:** [Digilent's reference constraints](https://github.com/Digilent/digilent-xdc/blob/master/Nexys-A7-100T-Master.xdc) specify `LVCMOS33` for J15 and L16. Verify your own FPGA device and electrical constraints before programming a board.
+> **Hardware compatibility.** The COE 203 provided Master UCF uses `LVCMOS18` for J15 and L16. [Digilent's reference constraints](https://github.com/Digilent/digilent-xdc/blob/master/Nexys-A7-100T-Master.xdc) specify `LVCMOS33` for J15 and L16. Verify your own FPGA device and electrical constraints before programming a board.
 
 ## Additional Verification by ChatGPT
 
-Supplementary verification tools to make the design easier to reproduce and investigate without an FPGA.
+After submission, ChatGPT generated the following checks so visitors can reproduce the simulations without an FPGA.
 
 <details>
 <summary>Run the integrated Verilog test</summary>
@@ -260,8 +267,8 @@ The results cover the tested input sequences and simulation conditions.
 
 The original FPGA project was designed and implemented by Hussain AlSaileek and Mahdi Al Brahim, with a course-provided seven-segment display driver.
 
-**During COE 203**, Hussain used ChatGPT for design discussions, implementation suggestions and Verilog review after writing the code himself.
+**During COE 203**, Hussain wrote the controller and top-level Verilog himself. He used ChatGPT for design discussions, implementation suggestions and review of his code.
 
-**After submission**, ChatGPT generated the interactive website, browser simulation tools, supplementary verification tests and assisted with preparing this README.
+**After submission**, ChatGPT generated the interactive website, browser simulation tools and supplementary tests. It also helped prepare this README.
 
 The original Verilog source files, FPGA project, handwritten state diagram and course testbenches are preserved from the submitted project.
